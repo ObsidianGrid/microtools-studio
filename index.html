@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Free Offline Browser Tools for Creators & Developers — MicroTools Studio</title>
+<meta name="description" content="Fast, privacy-first client-side web tools: Audio Analyzer, JSON/CSV Converter, CSS Glass Lab, Regex Tester, Cron Builder, and 300-DPI Calculator." />
+<meta property="og:title" content="Free Offline Browser Tools for Creators & Developers — MicroTools Studio" />
+<meta property="og:description" content="Fast, privacy-first client-side web tools: Audio Analyzer, JSON/CSV Converter, CSS Glass Lab, Regex Tester, Cron Builder, and 300-DPI Calculator." />
+<meta property="og:type" content="website" />
+<style>
+:root {
+  --bg: #070b14; --surface: #0f172a; --surface2: #162038; --border: rgba(148,163,184,0.18);
+  --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --accent2: #818cf8; --green: #22c55e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: radial-gradient(circle at top right, #13203d, var(--bg) 55%); color: var(--text);
+  min-height: 100vh; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 64px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 26px; flex-wrap: wrap; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.logo { font-weight: 800; font-size: 1.15rem; color: #f8fafc; letter-spacing: -0.02em; }
+.logo span { color: var(--accent); }
+.pill { font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: rgba(34,197,94,.12);
+  color: #86efac; border: 1px solid rgba(34,197,94,.35); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+h1 { font-size: 1.85rem; margin-bottom: 8px; letter-spacing: -0.02em; }
+h2 { font-size: 1.1rem; margin-bottom: 10px; }
+p.lead { color: var(--muted); margin-bottom: 20px; max-width: 720px; }
+input, textarea, select { width: 100%; background: #090f1d; color: var(--text); border: 1px solid var(--border);
+  border-radius: 9px; padding: 10px 12px; font-family: ui-monospace, Consolas, monospace; font-size: 0.88rem; }
+textarea { min-height: 150px; resize: vertical; }
+button { background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; border: none; border-radius: 9px;
+  padding: 9px 15px; font-weight: 600; cursor: pointer; font-size: 0.86rem; }
+button.sec { background: var(--surface2); border: 1px solid var(--border); color: var(--text); }
+button:hover { filter: brightness(1.1); }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+.stat { background: #090f1d; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+.stat small { display: block; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
+.stat strong { font-size: 1.2rem; }
+footer { margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="index.html">MicroTools<span>Studio</span></a>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span class="pill">100% Client-Side • Zero Uploads</span>
+      
+    </div>
+  </header>
+  
+<h1>Privacy-First Browser Utilities for Creators &amp; Developers</h1>
+<p class="lead">Zero signups, zero file uploads, zero latency. Every tool below runs 100% client-side inside your browser.</p>
+<div class="grid"><a class="card" style="display:block;color:inherit;text-decoration:none;" href="tools/audio-analyzer.html"><small style="color:var(--accent);text-transform:uppercase;font-weight:700;font-size:0.72rem;">Audio & Creators</small><h2 style="margin-top:4px;">Audio Peak, RMS & Waveform Analyzer</h2><p style="color:var(--muted);font-size:0.86rem;">Inspect WAV/MP3 sample rate, channels, duration, peak dBFS, RMS loudness, and waveform locally in your browser.</p></a>
+<a class="card" style="display:block;color:inherit;text-decoration:none;" href="tools/json-csv-converter.html"><small style="color:var(--accent);text-transform:uppercase;font-weight:700;font-size:0.72rem;">Developers</small><h2 style="margin-top:4px;">JSON to CSV & CSV to JSON Converter</h2><p style="color:var(--muted);font-size:0.86rem;">Instant offline JSON array to CSV and CSV to JSON converter with one-click copy and file export.</p></a>
+<a class="card" style="display:block;color:inherit;text-decoration:none;" href="tools/css-glass-lab.html"><small style="color:var(--accent);text-transform:uppercase;font-weight:700;font-size:0.72rem;">Design</small><h2 style="margin-top:4px;">CSS Glassmorphism & Dark Gradient Lab</h2><p style="color:var(--muted);font-size:0.86rem;">Design modern dark-mode frosted glass cards and copy clean production CSS instantly.</p></a>
+<a class="card" style="display:block;color:inherit;text-decoration:none;" href="tools/regex-lab.html"><small style="color:var(--accent);text-transform:uppercase;font-weight:700;font-size:0.72rem;">Developers</small><h2 style="margin-top:4px;">Regex Live Tester & Match Inspector</h2><p style="color:var(--muted);font-size:0.86rem;">Test regular expressions in real time with highlighted matches and capture group inspection.</p></a>
+<a class="card" style="display:block;color:inherit;text-decoration:none;" href="tools/cron-schedule-builder.html"><small style="color:var(--accent);text-transform:uppercase;font-weight:700;font-size:0.72rem;">Automation</small><h2 style="margin-top:4px;">Cron & Weekday Schedule Builder</h2><p style="color:var(--muted);font-size:0.86rem;">Build 5-field cron expressions and matching PowerShell Windows Scheduled Task triggers.</p></a>
+<a class="card" style="display:block;color:inherit;text-decoration:none;" href="tools/image-dpi-calculator.html"><small style="color:var(--accent);text-transform:uppercase;font-weight:700;font-size:0.72rem;">Design & Print</small><h2 style="margin-top:4px;">Print 300-DPI & 4K Aspect Ratio Calculator</h2><p style="color:var(--muted);font-size:0.86rem;">Calculate exact pixel dimensions for 300-DPI print-on-demand graphics, 4K monitors, and ultrawide displays.</p></a>
+<a class="card" style="display:block;color:inherit;text-decoration:none;" href="tools/seamless-texture-tiler.html"><small style="color:var(--accent);text-transform:uppercase;font-weight:700;font-size:0.72rem;">3D & Game Dev</small><h2 style="margin-top:4px;">Seamless PBR Texture 3x3 Tile Tester</h2><p style="color:var(--muted);font-size:0.86rem;">Drag in any PNG/JPG texture to inspect 3x3 tiling seams, edge wrap continuity, and scale in real time locally.</p></a>
+<a class="card" style="display:block;color:inherit;text-decoration:none;" href="tools/cube-lut-previewer.html"><small style="color:var(--accent);text-transform:uppercase;font-weight:700;font-size:0.72rem;">Video & Color</small><h2 style="margin-top:4px;">3D .cube LUT Live Image Previewer</h2><p style="color:var(--muted);font-size:0.86rem;">Preview any Adobe .cube 3D LUT file on your own photos or video stills in real time inside your browser.</p></a>
+<a class="card" style="display:block;color:inherit;text-decoration:none;" href="tools/svg-png-exporter.html"><small style="color:var(--accent);text-transform:uppercase;font-weight:700;font-size:0.72rem;">Design</small><h2 style="margin-top:4px;">SVG to High-Res PNG & App Icon Exporter</h2><p style="color:var(--muted);font-size:0.86rem;">Convert any SVG vector file into crisp 512px, 1024px, or custom transparent PNGs directly in your browser.</p></a>
+<a class="card" style="display:block;color:inherit;text-decoration:none;" href="tools/seo-og-previewer.html"><small style="color:var(--accent);text-transform:uppercase;font-weight:700;font-size:0.72rem;">SEO & Web</small><h2 style="margin-top:4px;">OpenGraph & Search Snippet Previewer</h2><p style="color:var(--muted);font-size:0.86rem;">Preview how your page title, meta description, and OpenGraph social card render across search and social feeds.</p></a></div>
+
+  <footer>
+    <p><strong>MicroTools Studio</strong> — Fast, privacy-first browser utilities running 100% locally in your browser with zero file uploads.</p>
+    <p style="margin-top:6px;">Transparency Notice: Built with AI-assisted engineering and open web standards. No tracking cookies.</p>
+  </footer>
+</div>
+</body>
+</html>

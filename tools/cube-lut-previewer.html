@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3D .cube LUT Live Image Previewer — MicroTools Studio</title>
+<meta name="description" content="Preview any Adobe .cube 3D LUT file on your own photos or video stills in real time inside your browser." />
+<meta property="og:title" content="3D .cube LUT Live Image Previewer — MicroTools Studio" />
+<meta property="og:description" content="Preview any Adobe .cube 3D LUT file on your own photos or video stills in real time inside your browser." />
+<meta property="og:type" content="website" />
+<style>
+:root {
+  --bg: #070b14; --surface: #0f172a; --surface2: #162038; --border: rgba(148,163,184,0.18);
+  --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --accent2: #818cf8; --green: #22c55e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: radial-gradient(circle at top right, #13203d, var(--bg) 55%); color: var(--text);
+  min-height: 100vh; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 64px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 26px; flex-wrap: wrap; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.logo { font-weight: 800; font-size: 1.15rem; color: #f8fafc; letter-spacing: -0.02em; }
+.logo span { color: var(--accent); }
+.pill { font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: rgba(34,197,94,.12);
+  color: #86efac; border: 1px solid rgba(34,197,94,.35); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+h1 { font-size: 1.85rem; margin-bottom: 8px; letter-spacing: -0.02em; }
+h2 { font-size: 1.1rem; margin-bottom: 10px; }
+p.lead { color: var(--muted); margin-bottom: 20px; max-width: 720px; }
+input, textarea, select { width: 100%; background: #090f1d; color: var(--text); border: 1px solid var(--border);
+  border-radius: 9px; padding: 10px 12px; font-family: ui-monospace, Consolas, monospace; font-size: 0.88rem; }
+textarea { min-height: 150px; resize: vertical; }
+button { background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; border: none; border-radius: 9px;
+  padding: 9px 15px; font-weight: 600; cursor: pointer; font-size: 0.86rem; }
+button.sec { background: var(--surface2); border: 1px solid var(--border); color: var(--text); }
+button:hover { filter: brightness(1.1); }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+.stat { background: #090f1d; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+.stat small { display: block; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
+.stat strong { font-size: 1.2rem; }
+footer { margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="../index.html">MicroTools<span>Studio</span></a>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span class="pill">100% Client-Side • Zero Uploads</span>
+      <a href="../index.html">All Tools</a>
+    </div>
+  </header>
+  
+<h1>3D <code>.cube</code> LUT Live Image Previewer</h1>
+<p class="lead">Load any image and any standard <code>.cube</code> 3D LUT file to inspect before/after color grading locally with zero server uploads.</p>
+<div class="card">
+  <div class="row">
+    <label style="flex:1;">Photo / Frame <input type="file" id="imgIn" accept="image/*" /></label>
+    <label style="flex:1;">.cube LUT File <input type="file" id="lutIn" accept=".cube" /></label>
+    <label style="flex:1;">Intensity: <span id="iLbl">100%</span> <input type="range" id="amt" min="0" max="100" value="100" oninput="renderLut()" /></label>
+  </div>
+  <canvas id="lutCan" width="900" height="500" style="width:100%;height:auto;background:#090f1d;border-radius:10px;border:1px solid var(--border);"></canvas>
+</div>
+<script>
+let srcImg=null, lut=null, lutSize=0;
+document.getElementById('imgIn').addEventListener('change', e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const im=new Image(); im.onload=()=>{srcImg=im; renderLut();}; im.src=URL.createObjectURL(f);
+});
+document.getElementById('lutIn').addEventListener('change', async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const lines=(await f.text()).split(/\r?\n/), vals=[]; let sz=0;
+  for(const l of lines){
+    const s=l.trim(); if(!s||s.startsWith('#')||s.startsWith('TITLE')||s.startsWith('DOMAIN')) continue;
+    if(s.startsWith('LUT_3D_SIZE')){sz=parseInt(s.split(/\s+/)[1],10); continue;}
+    const p=s.split(/\s+/).map(Number); if(p.length===3 && !p.some(isNaN)) vals.push(p);
+  }
+  lut=vals; lutSize=sz; renderLut();
+});
+function renderLut(){
+  const pct=Number(document.getElementById('amt').value)/100;
+  document.getElementById('iLbl').textContent=Math.round(pct*100)+'%';
+  if(!srcImg) return;
+  const c=document.getElementById('lutCan'), g=c.getContext('2d');
+  c.width=Math.min(960, srcImg.width); c.height=Math.round(c.width*(srcImg.height/srcImg.width));
+  g.drawImage(srcImg,0,0,c.width,c.height);
+  if(!lut || !lutSize || lut.length<lutSize*lutSize*lutSize) return;
+  const id=g.getImageData(0,0,c.width,c.height), d=id.data, m=lutSize-1;
+  for(let i=0;i<d.length;i+=4){
+    const r=Math.round((d[i]/255)*m), gr=Math.round((d[i+1]/255)*m), b=Math.round((d[i+2]/255)*m);
+    const idx=r + gr*lutSize + b*lutSize*lutSize;
+    const o=lut[idx];
+    if(o){ d[i]=d[i]*(1-pct)+o[0]*255*pct; d[i+1]=d[i+1]*(1-pct)+o[1]*255*pct; d[i+2]=d[i+2]*(1-pct)+o[2]*255*pct; }
+  }
+  g.putImageData(id,0,0);
+}
+</script>
+
+  <footer>
+    <p><strong>MicroTools Studio</strong> — Fast, privacy-first browser utilities running 100% locally in your browser with zero file uploads.</p>
+    <p style="margin-top:6px;">Transparency Notice: Built with AI-assisted engineering and open web standards. No tracking cookies.</p>
+  </footer>
+</div>
+</body>
+</html>

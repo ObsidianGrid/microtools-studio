@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CSS Glassmorphism & Dark Gradient Lab — MicroTools Studio</title>
+<meta name="description" content="Design modern dark-mode frosted glass cards and copy clean production CSS instantly." />
+<meta property="og:title" content="CSS Glassmorphism & Dark Gradient Lab — MicroTools Studio" />
+<meta property="og:description" content="Design modern dark-mode frosted glass cards and copy clean production CSS instantly." />
+<meta property="og:type" content="website" />
+<style>
+:root {
+  --bg: #070b14; --surface: #0f172a; --surface2: #162038; --border: rgba(148,163,184,0.18);
+  --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --accent2: #818cf8; --green: #22c55e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: radial-gradient(circle at top right, #13203d, var(--bg) 55%); color: var(--text);
+  min-height: 100vh; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 64px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 26px; flex-wrap: wrap; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.logo { font-weight: 800; font-size: 1.15rem; color: #f8fafc; letter-spacing: -0.02em; }
+.logo span { color: var(--accent); }
+.pill { font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: rgba(34,197,94,.12);
+  color: #86efac; border: 1px solid rgba(34,197,94,.35); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+h1 { font-size: 1.85rem; margin-bottom: 8px; letter-spacing: -0.02em; }
+h2 { font-size: 1.1rem; margin-bottom: 10px; }
+p.lead { color: var(--muted); margin-bottom: 20px; max-width: 720px; }
+input, textarea, select { width: 100%; background: #090f1d; color: var(--text); border: 1px solid var(--border);
+  border-radius: 9px; padding: 10px 12px; font-family: ui-monospace, Consolas, monospace; font-size: 0.88rem; }
+textarea { min-height: 150px; resize: vertical; }
+button { background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; border: none; border-radius: 9px;
+  padding: 9px 15px; font-weight: 600; cursor: pointer; font-size: 0.86rem; }
+button.sec { background: var(--surface2); border: 1px solid var(--border); color: var(--text); }
+button:hover { filter: brightness(1.1); }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+.stat { background: #090f1d; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+.stat small { display: block; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
+.stat strong { font-size: 1.2rem; }
+footer { margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="../index.html">MicroTools<span>Studio</span></a>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span class="pill">100% Client-Side • Zero Uploads</span>
+      <a href="../index.html">All Tools</a>
+    </div>
+  </header>
+  
+<h1>CSS Glassmorphism &amp; Gradient Lab</h1>
+<p class="lead">Tune blur, opacity, border glow, and background angle with live preview and instant CSS export.</p>
+<div class="card">
+  <div id="stage" style="padding:42px;border-radius:12px;background:linear-gradient(135deg,#0284c7,#4f46e5,#0f172a);margin-bottom:18px;display:flex;justify-content:center;">
+    <div id="glass" style="padding:28px 34px;max-width:420px;width:100%;color:#fff;">
+      <strong style="font-size:1.15rem;">Frosted Glass Preview</strong>
+      <p style="font-size:0.88rem;opacity:.85;margin-top:6px;">Clean, GPU-accelerated backdrop blur ready for modern dark interfaces.</p>
+    </div>
+  </div>
+  <div class="row">
+    <label>Blur: <span id="vBlur">14</span>px <input type="range" id="blur" min="0" max="32" value="14" oninput="upd()" /></label>
+    <label>Alpha: <span id="vAlpha">0.16</span> <input type="range" id="alpha" min="4" max="55" value="16" oninput="upd()" /></label>
+    <label>Radius: <span id="vRad">16</span>px <input type="range" id="rad" min="0" max="32" value="16" oninput="upd()" /></label>
+  </div>
+  <textarea id="cssOut" readonly style="min-height:110px;"></textarea>
+  <div class="row"><button onclick="navigator.clipboard.writeText(document.getElementById('cssOut').value)">Copy CSS</button></div>
+</div>
+<script>
+function upd() {
+  const b = document.getElementById('blur').value, a = (document.getElementById('alpha').value/100).toFixed(2), r = document.getElementById('rad').value;
+  document.getElementById('vBlur').textContent = b; document.getElementById('vAlpha').textContent = a; document.getElementById('vRad').textContent = r;
+  const g = document.getElementById('glass');
+  g.style.background = `rgba(15, 23, 42, ${a})`; g.style.backdropFilter = `blur(${b}px)`;
+  g.style.borderRadius = `${r}px`; g.style.border = '1px solid rgba(255, 255, 255, 0.22)';
+  document.getElementById('cssOut').value =
+`.glass-card {
+  background: rgba(15, 23, 42, ${a});
+  backdrop-filter: blur(${b}px);
+  -webkit-backdrop-filter: blur(${b}px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: ${r}px;
+}`;
+}
+upd();
+</script>
+
+  <footer>
+    <p><strong>MicroTools Studio</strong> — Fast, privacy-first browser utilities running 100% locally in your browser with zero file uploads.</p>
+    <p style="margin-top:6px;">Transparency Notice: Built with AI-assisted engineering and open web standards. No tracking cookies.</p>
+  </footer>
+</div>
+</body>
+</html>

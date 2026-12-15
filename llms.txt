@@ -1,0 +1,16 @@
+# MicroTools Studio (ObsidianGrid)
+> 12 free, privacy-first client-side browser utilities for developers, video editors, audio creators, and 3D artists. Zero uploads, zero tracking.
+
+## Live Browser Utilities
+- [Audio Peak, RMS & Waveform Analyzer](https://obsidiangrid.github.io/microtools-studio/tools/audio-analyzer.html): Inspect WAV/MP3 sample rate, channels, duration, peak dBFS, RMS loudness, and waveform locally in your browser.
+- [JSON to CSV & CSV to JSON Converter](https://obsidiangrid.github.io/microtools-studio/tools/json-csv-converter.html): Instant offline JSON array to CSV and CSV to JSON converter with one-click copy and file export.
+- [CSS Glassmorphism & Dark Gradient Lab](https://obsidiangrid.github.io/microtools-studio/tools/css-glass-lab.html): Design modern dark-mode frosted glass cards and copy clean production CSS instantly.
+- [Regex Live Tester & Match Inspector](https://obsidiangrid.github.io/microtools-studio/tools/regex-lab.html): Test regular expressions in real time with highlighted matches and capture group inspection.
+- [Cron & Weekday Schedule Builder](https://obsidiangrid.github.io/microtools-studio/tools/cron-schedule-builder.html): Build 5-field cron expressions and matching PowerShell Windows Scheduled Task triggers.
+- [Print 300-DPI & 4K Aspect Ratio Calculator](https://obsidiangrid.github.io/microtools-studio/tools/image-dpi-calculator.html): Calculate exact pixel dimensions for 300-DPI print-on-demand graphics, 4K monitors, and ultrawide displays.
+- [Seamless PBR Texture 3x3 Tile Tester](https://obsidiangrid.github.io/microtools-studio/tools/seamless-texture-tiler.html): Drag in any PNG/JPG texture to inspect 3x3 tiling seams, edge wrap continuity, and scale in real time locally.
+- [3D .cube LUT Live Image Previewer](https://obsidiangrid.github.io/microtools-studio/tools/cube-lut-previewer.html): Preview any Adobe .cube 3D LUT file on your own photos or video stills in real time inside your browser.
+- [SVG to High-Res PNG & App Icon Exporter](https://obsidiangrid.github.io/microtools-studio/tools/svg-png-exporter.html): Convert any SVG vector file into crisp 512px, 1024px, or custom transparent PNGs directly in your browser.
+- [OpenGraph & Search Snippet Previewer](https://obsidiangrid.github.io/microtools-studio/tools/seo-og-previewer.html): Preview how your page title, meta description, and OpenGraph social card render across search and social feeds.
+- [Video Chapter & Timestamp Formatter](https://obsidiangrid.github.io/microtools-studio/tools/youtube-timestamp-formatter.html): Validate, shift offsets on, and clean video chapter timestamps (00:00 Intro) for YouTube and podcast descriptions locally.
+- [Markdown & Obsidian Table Formatter](https://obsidiangrid.github.io/microtools-studio/tools/markdown-table-builder.html): Convert pasted TSV, CSV, or spreadsheet rows into cleanly padded GitHub & Obsidian Markdown tables locally.

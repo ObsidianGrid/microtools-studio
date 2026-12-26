@@ -1,5 +1,5 @@
 # MicroTools Studio (ObsidianGrid)
-> 12 free, privacy-first client-side browser utilities for developers, video editors, audio creators, and 3D artists. Zero uploads, zero tracking.
+> 16 free, privacy-first client-side browser utilities for developers, video editors, audio creators, and 3D artists. Zero uploads, zero tracking.
 
 ## Live Browser Utilities
 - [Audio Peak, RMS & Waveform Analyzer](https://obsidiangrid.github.io/microtools-studio/tools/audio-analyzer.html): Inspect WAV/MP3 sample rate, channels, duration, peak dBFS, RMS loudness, and waveform locally in your browser.
@@ -14,3 +14,7 @@
 - [OpenGraph & Search Snippet Previewer](https://obsidiangrid.github.io/microtools-studio/tools/seo-og-previewer.html): Preview how your page title, meta description, and OpenGraph social card render across search and social feeds.
 - [Video Chapter & Timestamp Formatter](https://obsidiangrid.github.io/microtools-studio/tools/youtube-timestamp-formatter.html): Validate, shift offsets on, and clean video chapter timestamps (00:00 Intro) for YouTube and podcast descriptions locally.
 - [Markdown & Obsidian Table Formatter](https://obsidiangrid.github.io/microtools-studio/tools/markdown-table-builder.html): Convert pasted TSV, CSV, or spreadsheet rows into cleanly padded GitHub & Obsidian Markdown tables locally.
+- [Base64, URL & SHA-256 Encoder / Decoder](https://obsidiangrid.github.io/microtools-studio/tools/base64-url-codec.html): Encode or decode Base64 and URL strings, and compute SHA-256 digests locally via WebCrypto — zero server calls.
+- [WCAG AA/AAA Color Contrast Checker](https://obsidiangrid.github.io/microtools-studio/tools/color-contrast-checker.html): Check foreground/background hex color contrast ratio against WCAG 2.1 AA and AAA standards for normal and large text.
+- [Offline JWT Header & Payload Inspector](https://obsidiangrid.github.io/microtools-studio/tools/jwt-payload-inspector.html): Decode JSON Web Token (JWT) headers, claims, and expiration timestamps locally in your browser without sending tokens anywhere.
+- [CSS px / rem / em & Fluid clamp() Calculator](https://obsidiangrid.github.io/microtools-studio/tools/px-rem-scale-calculator.html): Convert px to rem/em and generate responsive CSS clamp() typography scales with live preview and copy-ready rules.

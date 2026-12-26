@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Base64, URL & SHA-256 Encoder / Decoder — MicroTools Studio</title>
+<meta name="description" content="Encode or decode Base64 and URL strings, and compute SHA-256 digests locally via WebCrypto — zero server calls." />
+<link rel="canonical" href="https://obsidiangrid.github.io/microtools-studio/tools/base64-url-codec.html" />
+<meta property="og:title" content="Base64, URL & SHA-256 Encoder / Decoder — MicroTools Studio" />
+<meta property="og:description" content="Encode or decode Base64 and URL strings, and compute SHA-256 digests locally via WebCrypto — zero server calls." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://obsidiangrid.github.io/microtools-studio/tools/base64-url-codec.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Base64, URL & SHA-256 Encoder / Decoder — MicroTools Studio", "description": "Encode or decode Base64 and URL strings, and compute SHA-256 digests locally via WebCrypto — zero server calls.", "url": "https://obsidiangrid.github.io/microtools-studio/tools/base64-url-codec.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (Browser Client-Side)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<style>
+:root {
+  --bg: #070b14; --surface: #0f172a; --surface2: #162038; --border: rgba(148,163,184,0.18);
+  --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --btn-bg: #0284c7; --btn-hover: #0369a1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg); color: var(--text);
+  min-height: 100vh; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 64px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 26px; flex-wrap: wrap; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px;
+}
+.logo { font-weight: 800; font-size: 1.15rem; color: #f8fafc; letter-spacing: -0.02em; }
+.logo span { color: var(--accent); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+.tool-card { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; color: inherit; text-decoration: none; transition: border-color 0.15s ease; }
+.tool-card:hover { border-color: var(--accent); text-decoration: none; }
+.tool-cat { font-size: 0.78rem; color: var(--muted); }
+.tool-open { margin-top: auto; padding-top: 8px; font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+.preview-box { background: #090f1d; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 14px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+h1 { font-size: 1.85rem; margin-bottom: 8px; letter-spacing: -0.02em; }
+h2 { font-size: 1.05rem; margin-bottom: 4px; color: #f8fafc; }
+p.lead { color: var(--muted); margin-bottom: 20px; max-width: 720px; }
+label.field-label { display: block; font-size: 0.82rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+input, textarea, select { width: 100%; background: #090f1d; color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 9px 12px; font-family: inherit; font-size: 0.88rem; }
+textarea, .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+textarea { min-height: 150px; resize: vertical; }
+button { background: var(--btn-bg); color: #fff; border: 1px solid var(--btn-bg); border-radius: 8px;
+  padding: 8px 15px; min-height: 36px; font-weight: 600; cursor: pointer; font-size: 0.86rem; font-family: inherit; }
+button:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
+button.sec { background: var(--surface2); border: 1px solid var(--border); color: var(--text); }
+button.sec:hover { border-color: var(--accent); background: var(--surface2); }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+.row label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+.stat { background: #090f1d; border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+.stat small { display: block; color: var(--muted); font-size: 0.74rem; }
+.stat strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+footer { margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); display: grid; gap: 6px; }
+</style>
+<link rel="icon" type="image/png" href="../favicon.png" />
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="../index.html">MicroTools<span>Studio</span></a>
+    <nav><a href="../index.html">&larr; All Tools</a></nav>
+  </header>
+  
+<h1>Base64, URL &amp; SHA-256 Encoder / Decoder</h1>
+<p class="lead">Convert text to Base64 or URL-safe encoding, decode payloads, and compute SHA-256 hashes privately in your browser.</p>
+<div class="card">
+  <label class="field-label" for="codecIn">Input text</label>
+  <textarea id="codecIn" placeholder="Enter text, URL, or Base64 string...">ObsidianGrid MicroTools — offline client-side codec</textarea>
+  <div class="row">
+    <button onclick="doB64Enc()">Base64 Encode</button>
+    <button class="sec" onclick="doB64Dec()">Base64 Decode</button>
+    <button class="sec" onclick="doUrlEnc()">URL Encode</button>
+    <button class="sec" onclick="doUrlDec()">URL Decode</button>
+    <button class="sec" onclick="doSha256()">SHA-256 Hash</button>
+  </div>
+  <label class="field-label" for="codecOut">Output</label>
+  <textarea id="codecOut" readonly></textarea>
+</div>
+<script>
+const cin=document.getElementById('codecIn'), cout=document.getElementById('codecOut');
+function doB64Enc(){
+  try{
+    const bytes=new TextEncoder().encode(cin.value);
+    let bin=''; bytes.forEach(b=>bin+=String.fromCharCode(b));
+    cout.value=btoa(bin);
+  }catch(e){cout.value='Error: '+e.message;}
+}
+function doB64Dec(){
+  try{
+    const bin=atob(cin.value.trim());
+    const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
+    cout.value=new TextDecoder().decode(bytes);
+  }catch(e){cout.value='Invalid Base64: '+e.message;}
+}
+function doUrlEnc(){ cout.value=encodeURIComponent(cin.value); }
+function doUrlDec(){ try{cout.value=decodeURIComponent(cin.value);}catch(e){cout.value='Invalid URL encoding: '+e.message;} }
+async function doSha256(){
+  try{
+    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(cin.value));
+    cout.value=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  }catch(e){cout.value='WebCrypto error: '+e.message;}
+}
+doB64Enc();
+</script>
+
+  <footer>
+    <p><strong>MicroTools Studio</strong> — Client-side browser utilities running locally with zero uploads or tracking cookies.</p>
+    <p>Studio Home: <a href="https://obsidiangrid-studio.pages.dev/" target="_blank" rel="noopener">https://obsidiangrid-studio.pages.dev/</a></p>
+  </footer>
+</div>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a01f6352901845c3976cc70fcfdac0d3"}'></script>
+</body>
+</html>

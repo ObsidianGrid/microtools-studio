@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SVG Optimizer & Minifier — MicroTools Studio</title>
+<meta name="description" content="Minify SVGs offline: strip XML comments, editor metadata, empty groups, and round path decimals with live before/after preview." />
+<link rel="canonical" href="https://obsidiangrid.github.io/microtools-studio/tools/svg-optimizer.html" />
+<meta property="og:title" content="SVG Optimizer & Minifier — MicroTools Studio" />
+<meta property="og:description" content="Minify SVGs offline: strip XML comments, editor metadata, empty groups, and round path decimals with live before/after preview." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://obsidiangrid.github.io/microtools-studio/tools/svg-optimizer.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SVG Optimizer & Minifier — MicroTools Studio", "description": "Minify SVGs offline: strip XML comments, editor metadata, empty groups, and round path decimals with live before/after preview.", "url": "https://obsidiangrid.github.io/microtools-studio/tools/svg-optimizer.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (Browser Client-Side)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<style>
+:root {
+  --bg: #070b14; --surface: #0f172a; --surface2: #162038; --border: rgba(148,163,184,0.18);
+  --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --btn-bg: #0284c7; --btn-hover: #0369a1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg); color: var(--text);
+  min-height: 100vh; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 64px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 26px; flex-wrap: wrap; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px;
+}
+.logo { font-weight: 800; font-size: 1.15rem; color: #f8fafc; letter-spacing: -0.02em; }
+.logo span { color: var(--accent); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+.tool-card { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; color: inherit; text-decoration: none; transition: border-color 0.15s ease; }
+.tool-card:hover { border-color: var(--accent); text-decoration: none; }
+.tool-cat { font-size: 0.78rem; color: var(--muted); }
+.tool-open { margin-top: auto; padding-top: 8px; font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+.preview-box { background: #090f1d; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 14px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+h1 { font-size: 1.85rem; margin-bottom: 8px; letter-spacing: -0.02em; }
+h2 { font-size: 1.05rem; margin-bottom: 4px; color: #f8fafc; }
+p.lead { color: var(--muted); margin-bottom: 20px; max-width: 720px; }
+label.field-label { display: block; font-size: 0.82rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+input, textarea, select { width: 100%; background: #090f1d; color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 9px 12px; font-family: inherit; font-size: 0.88rem; }
+textarea, .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+textarea { min-height: 150px; resize: vertical; }
+button { background: var(--btn-bg); color: #fff; border: 1px solid var(--btn-bg); border-radius: 8px;
+  padding: 8px 15px; min-height: 36px; font-weight: 600; cursor: pointer; font-size: 0.86rem; font-family: inherit; }
+button:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
+button.sec { background: var(--surface2); border: 1px solid var(--border); color: var(--text); }
+button.sec:hover { border-color: var(--accent); background: var(--surface2); }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+.row label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+.stat { background: #090f1d; border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+.stat small { display: block; color: var(--muted); font-size: 0.74rem; }
+.stat strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+footer { margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); display: grid; gap: 6px; }
+</style>
+<link rel="icon" type="image/png" href="../favicon.png" />
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="../index.html">MicroTools<span>Studio</span></a>
+    <nav><a href="../index.html">&larr; All Tools</a></nav>
+  </header>
+  
+<h1>SVG Optimizer &amp; Minifier</h1>
+<p class="lead">Strip Inkscape, Illustrator, and Figma metadata, XML comments, empty groups, and bloated coordinate decimals directly in your browser. Nothing is uploaded.</p>
+<div class="card">
+  <div class="row">
+    <label style="min-width:140px;">Decimal Precision
+      <select id="svgPrec">
+        <option value="0">0 decimals</option>
+        <option value="1">1 decimal</option>
+        <option value="2" selected>2 decimals</option>
+        <option value="3">3 decimals</option>
+      </select>
+    </label>
+    <label style="flex-direction:row;align-items:center;gap:6px;margin-top:18px;"><input type="checkbox" id="optComments" checked style="width:auto;" /> Strip comments</label>
+    <label style="flex-direction:row;align-items:center;gap:6px;margin-top:18px;"><input type="checkbox" id="optMeta" checked style="width:auto;" /> Strip metadata/defs</label>
+    <label style="flex-direction:row;align-items:center;gap:6px;margin-top:18px;"><input type="checkbox" id="optEmpty" checked style="width:auto;" /> Strip empty &lt;g&gt;</label>
+    <label style="flex-direction:row;align-items:center;gap:6px;margin-top:18px;"><input type="checkbox" id="optIds" style="width:auto;" /> Strip unused IDs</label>
+  </div>
+  <label class="field-label" for="svgIn">Raw SVG Input</label>
+  <textarea id="svgIn">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!-- Created with Vector Editor v9.4 --&gt;
+&lt;svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 120 120" width="120" height="120"&gt;
+  &lt;metadata&gt;&lt;rdf:RDF&gt;Author metadata block&lt;/rdf:RDF&gt;&lt;/metadata&gt;
+  &lt;title&gt;Grid Badge Icon&lt;/title&gt;
+  &lt;g id="empty-layer"&gt;&lt;/g&gt;
+  &lt;g id="badge-layer"&gt;
+    &lt;rect x="8.00000" y="8.00000" width="104.00000" height="104.00000" rx="22.50000" fill="#0f172a" stroke="#38bdf8" stroke-width="4.00000" /&gt;
+    &lt;path d="M 30.12345 60.98765 L 52.34567 82.12345 L 90.45678 38.76543" fill="none" stroke="#38bdf8" stroke-width="8.00000" stroke-linecap="round" stroke-linejoin="round" /&gt;
+  &lt;/g&gt;
+&lt;/svg&gt;</textarea>
+  <div class="row">
+    <button id="runOpt">Optimize SVG</button>
+    <button class="sec" id="copyOpt">Copy Output</button>
+    <button class="sec" id="dlOpt">Download .svg</button>
+    <label class="sec" style="cursor:pointer;background:var(--surface2);border:1px solid var(--border);padding:8px 14px;border-radius:8px;color:var(--text);">Load .svg File <input type="file" id="svgFile" accept=".svg,image/svg+xml" style="display:none;" /></label>
+  </div>
+  <div class="stat-grid" id="svgStats"></div>
+  <label class="field-label" for="svgOut">Optimized SVG Output</label>
+  <textarea id="svgOut" readonly></textarea>
+  <div class="preview-box" style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:center;">
+    <div><small style="color:var(--muted);display:block;margin-bottom:6px;text-align:center;">Before</small><div id="prevBefore" style="width:140px;height:140px;display:flex;align-items:center;justify-content:center;background:#111827;border-radius:8px;padding:8px;"></div></div>
+    <div><small style="color:var(--muted);display:block;margin-bottom:6px;text-align:center;">After</small><div id="prevAfter" style="width:140px;height:140px;display:flex;align-items:center;justify-content:center;background:#111827;border-radius:8px;padding:8px;"></div></div>
+  </div>
+</div>
+<script>
+function optimizeSvg(){
+  const raw = document.getElementById('svgIn').value || '';
+  const prec = parseInt(document.getElementById('svgPrec').value, 10);
+  let out = raw;
+  out = out.replace(/<\?xml[^>]*\?>/gi, '');
+  out = out.replace(/<!DOCTYPE[^>]*>/gi, '');
+  if(document.getElementById('optComments').checked){ out = out.replace(/<!--[\s\S]*?-->/g, ''); }
+  if(document.getElementById('optMeta').checked){
+    out = out.replace(/<metadata[\s\S]*?<\/metadata>/gi, '');
+    out = out.replace(/<title[\s\S]*?<\/title>/gi, '');
+    out = out.replace(/<desc[\s\S]*?<\/desc>/gi, '');
+    out = out.replace(/\s+(inkscape|sodipodi|rdf|cc|dc):[\w-]+="[^"]*"/gi, '');
+    out = out.replace(/\s+xmlns:(inkscape|sodipodi|rdf|cc|dc)="[^"]*"/gi, '');
+  }
+  if(document.getElementById('optIds').checked){
+    out = out.replace(/\s+id="[^"]*"/gi, '');
+  }
+  // Round decimal floats cleanly
+  out = out.replace(/-?\d+\.\d{2,}/g, m => {
+    const n = parseFloat(m);
+    if(!Number.isFinite(n)) return m;
+    return n.toFixed(prec).replace(/\.?0+$/, '');
+  });
+  out = out.replace(/\s+/g, ' ').replace(/>\s+</g, '><').replace(/\s*\/>/g, '/>').trim();
+  if(document.getElementById('optEmpty').checked){
+    for(let i=0;i<3;i++){ out = out.replace(/<g(?:\s[^>]*)?>\s*<\/g>/gi, ''); }
+  }
+  document.getElementById('svgOut').value = out;
+  const bIn = new Blob([raw]).size;
+  const bOut = new Blob([out]).size;
+  const saved = bIn > 0 ? ((bIn - bOut) / bIn * 100) : 0;
+  document.getElementById('svgStats').innerHTML =
+    `<div class="stat"><small>Original Size</small><strong>${bIn.toLocaleString()} B</strong></div>`+
+    `<div class="stat"><small>Optimized Size</small><strong>${bOut.toLocaleString()} B</strong></div>`+
+    `<div class="stat"><small>Bytes Saved</small><strong>${(bIn - bOut).toLocaleString()} B</strong></div>`+
+    `<div class="stat"><small>Reduction</small><strong style="color:${saved>0?'#34d399':'#e2e8f0'}">${saved.toFixed(1)}%</strong></div>`;
+  try{
+    const safeBefore = raw.replace(/<script[\s\S]*?<\/script>/gi,'');
+    const safeAfter = out.replace(/<script[\s\S]*?<\/script>/gi,'');
+    document.getElementById('prevBefore').innerHTML = safeBefore;
+    document.getElementById('prevAfter').innerHTML = safeAfter;
+    ['prevBefore','prevAfter'].forEach(id=>{
+      const s = document.getElementById(id).querySelector('svg');
+      if(s){ s.style.maxWidth='100%'; s.style.maxHeight='100%'; }
+    });
+  }catch(_){}
+}
+document.getElementById('runOpt').addEventListener('click', optimizeSvg);
+['svgPrec','optComments','optMeta','optEmpty','optIds','svgIn'].forEach(id=>document.getElementById(id).addEventListener('input', optimizeSvg));
+document.getElementById('copyOpt').addEventListener('click', ()=>navigator.clipboard?.writeText(document.getElementById('svgOut').value));
+document.getElementById('dlOpt').addEventListener('click', ()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([document.getElementById('svgOut').value],{type:'image/svg+xml'}));
+  a.download='optimized.svg'; a.click();
+});
+document.getElementById('svgFile').addEventListener('change', async e=>{
+  const f=e.target.files?.[0]; if(!f) return;
+  document.getElementById('svgIn').value=await f.text(); optimizeSvg();
+});
+optimizeSvg();
+</script>
+
+  <footer>
+    <p><strong>MicroTools Studio</strong> — Client-side browser utilities running locally with zero uploads or tracking cookies.</p>
+    <p>Studio Home: <a href="https://obsidiangrid-studio.pages.dev/" target="_blank" rel="noopener">https://obsidiangrid-studio.pages.dev/</a></p>
+  </footer>
+</div>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a01f6352901845c3976cc70fcfdac0d3"}'></script>
+</body>
+</html>

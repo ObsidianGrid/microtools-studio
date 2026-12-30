@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WCAG Palette Contrast Grid — MicroTools Studio</title>
+<meta name="description" content="Audit every foreground/background hex pair in your design palette for WCAG 2.1 AA/AAA contrast offline and export CSV or JSON." />
+<link rel="canonical" href="https://obsidiangrid.github.io/microtools-studio/tools/wcag-palette-grid.html" />
+<meta property="og:title" content="WCAG Palette Contrast Grid — MicroTools Studio" />
+<meta property="og:description" content="Audit every foreground/background hex pair in your design palette for WCAG 2.1 AA/AAA contrast offline and export CSV or JSON." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://obsidiangrid.github.io/microtools-studio/tools/wcag-palette-grid.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WCAG Palette Contrast Grid — MicroTools Studio", "description": "Audit every foreground/background hex pair in your design palette for WCAG 2.1 AA/AAA contrast offline and export CSV or JSON.", "url": "https://obsidiangrid.github.io/microtools-studio/tools/wcag-palette-grid.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (Browser Client-Side)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<style>
+:root {
+  --bg: #070b14; --surface: #0f172a; --surface2: #162038; --border: rgba(148,163,184,0.18);
+  --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --btn-bg: #0284c7; --btn-hover: #0369a1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg); color: var(--text);
+  min-height: 100vh; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 64px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 26px; flex-wrap: wrap; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px;
+}
+.logo { font-weight: 800; font-size: 1.15rem; color: #f8fafc; letter-spacing: -0.02em; }
+.logo span { color: var(--accent); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+.tool-card { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; color: inherit; text-decoration: none; transition: border-color 0.15s ease; }
+.tool-card:hover { border-color: var(--accent); text-decoration: none; }
+.tool-cat { font-size: 0.78rem; color: var(--muted); }
+.tool-open { margin-top: auto; padding-top: 8px; font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+.preview-box { background: #090f1d; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 14px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+h1 { font-size: 1.85rem; margin-bottom: 8px; letter-spacing: -0.02em; }
+h2 { font-size: 1.05rem; margin-bottom: 4px; color: #f8fafc; }
+p.lead { color: var(--muted); margin-bottom: 20px; max-width: 720px; }
+label.field-label { display: block; font-size: 0.82rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+input, textarea, select { width: 100%; background: #090f1d; color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 9px 12px; font-family: inherit; font-size: 0.88rem; }
+textarea, .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+textarea { min-height: 150px; resize: vertical; }
+button { background: var(--btn-bg); color: #fff; border: 1px solid var(--btn-bg); border-radius: 8px;
+  padding: 8px 15px; min-height: 36px; font-weight: 600; cursor: pointer; font-size: 0.86rem; font-family: inherit; }
+button:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
+button.sec { background: var(--surface2); border: 1px solid var(--border); color: var(--text); }
+button.sec:hover { border-color: var(--accent); background: var(--surface2); }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+.row label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+.stat { background: #090f1d; border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+.stat small { display: block; color: var(--muted); font-size: 0.74rem; }
+.stat strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+footer { margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); display: grid; gap: 6px; }
+</style>
+<link rel="icon" type="image/png" href="../favicon.png" />
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="../index.html">MicroTools<span>Studio</span></a>
+    <nav><a href="../index.html">&larr; All Tools</a></nav>
+  </header>
+  
+<h1>WCAG Palette Contrast Grid</h1>
+<p class="lead">Paste any hex palette (one color per line or comma-separated) to compute the full N&times;N WCAG 2.1 relative-luminance contrast grid offline with zero external requests.</p>
+<div class="card">
+  <label class="field-label" for="palIn">Hex Colors (e.g. #0E1117, #F5F2EB, #EA580C)</label>
+  <textarea id="palIn" style="min-height:96px;">#0E1117, #1B2029, #F5F2EB, #A1A8B3, #EA580C, #38BDF8, #22C55E, #EF4444</textarea>
+  <div class="row">
+    <label style="min-width:190px;">Highlight Filter
+      <select id="wcagFilter">
+        <option value="all" selected>Show all pairs</option>
+        <option value="aa">AA Normal (&ge; 4.5:1)</option>
+        <option value="aaa">AAA Normal (&ge; 7.0:1)</option>
+        <option value="large">AA Large / UI (&ge; 3.0:1)</option>
+        <option value="fail">Failing (&lt; 3.0:1)</option>
+      </select>
+    </label>
+    <button id="runGrid" style="margin-top:18px;">Audit Palette</button>
+    <button class="sec" id="dlCsv" style="margin-top:18px;">Export CSV</button>
+    <button class="sec" id="dlJson" style="margin-top:18px;">Export JSON</button>
+  </div>
+  <div class="stat-grid" id="wcagStats"></div>
+  <div class="preview-box" style="overflow-x:auto;">
+    <table id="wcagTable" style="border-collapse:collapse;font-size:0.76rem;font-family:ui-monospace,Consolas,monospace;width:100%;"></table>
+  </div>
+</div>
+<script>
+let lastAuditRows = [];
+function hexToRgb(h){
+  let s = h.trim().replace(/^#/,'');
+  if(s.length===3) s = s.split('').map(c=>c+c).join('');
+  if(!/^[0-9a-fA-F]{6}$/.test(s)) return null;
+  return [parseInt(s.slice(0,2),16), parseInt(s.slice(2,4),16), parseInt(s.slice(4,6),16)];
+}
+function relLum([r,g,b]){
+  const ch = v => { const s=v/255; return s<=0.03928 ? s/12.92 : Math.pow((s+0.055)/1.055,2.4); };
+  return 0.2126*ch(r) + 0.7152*ch(g) + 0.0722*ch(b);
+}
+function contrast(l1,l2){ return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05); }
+function grade(cr){ return cr>=7?'AAA':cr>=4.5?'AA':cr>=3?'AA-Lg':'FAIL'; }
+function runAudit(){
+  const raw = (document.getElementById('palIn').value||'').split(/[\s,;]+/).filter(Boolean);
+  const colors = [];
+  raw.forEach(tok=>{ const rgb=hexToRgb(tok); if(rgb){ const norm='#'+tok.replace(/^#/,'').toUpperCase(); if(!colors.some(c=>c.hex===norm)) colors.push({hex:norm,lum:relLum(rgb)}); } });
+  const filter = document.getElementById('wcagFilter').value;
+  let total=0, passAA=0, passAAA=0, passLg=0;
+  lastAuditRows = [];
+  let html = '<thead><tr><th style="padding:6px;text-align:left;color:var(--muted);">FG \ BG</th>';
+  colors.forEach(bg=>{ html += `<th style="padding:6px;text-align:center;"><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${bg.hex};border:1px solid #475569;vertical-align:middle;margin-right:4px;"></span>${bg.hex}</th>`; });
+  html += '</tr></thead><tbody>';
+  colors.forEach(fg=>{
+    html += `<tr><th style="padding:6px;text-align:left;white-space:nowrap;"><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${fg.hex};border:1px solid #475569;vertical-align:middle;margin-right:4px;"></span>${fg.hex}</th>`;
+    colors.forEach(bg=>{
+      const cr = contrast(fg.lum, bg.lum);
+      const gr = grade(cr);
+      if(fg.hex!==bg.hex){ total++; if(cr>=4.5) passAA++; if(cr>=7) passAAA++; if(cr>=3) passLg++; }
+      lastAuditRows.push({fg:fg.hex,bg:bg.hex,ratio:Number(cr.toFixed(2)),grade:gr});
+      const show = filter==='all' || (filter==='aa'&&cr>=4.5) || (filter==='aaa'&&cr>=7) || (filter==='large'&&cr>=3) || (filter==='fail'&&cr<3);
+      if(fg.hex===bg.hex){
+        html += `<td style="padding:6px;text-align:center;color:#475569;">&mdash;</td>`;
+      } else {
+        const opac = show ? '1' : '0.18';
+        const badge = cr>=7?'#10b981':cr>=4.5?'#38bdf8':cr>=3?'#f59e0b':'#ef4444';
+        html += `<td style="padding:5px;text-align:center;opacity:${opac};"><div style="background:${bg.hex};color:${fg.hex};border:1px solid ${badge};border-radius:6px;padding:4px 6px;font-weight:700;">${cr.toFixed(2)}:1<div style="font-size:0.65rem;color:${badge};background:#090f1d;border-radius:3px;margin-top:2px;">${gr}</div></div></td>`;
+      }
+    });
+    html += '</tr>';
+  });
+  html += '</tbody>';
+  document.getElementById('wcagTable').innerHTML = html;
+  document.getElementById('wcagStats').innerHTML =
+    `<div class="stat"><small>Distinct Pairs</small><strong>${total}</strong></div>`+
+    `<div class="stat"><small>Pass AA (&ge;4.5:1)</small><strong style="color:#38bdf8">${passAA} (${total?(passAA/total*100).toFixed(0):0}%)</strong></div>`+
+    `<div class="stat"><small>Pass AAA (&ge;7:1)</small><strong style="color:#10b981">${passAAA} (${total?(passAAA/total*100).toFixed(0):0}%)</strong></div>`+
+    `<div class="stat"><small>Pass Large (&ge;3:1)</small><strong style="color:#f59e0b">${passLg} (${total?(passLg/total*100).toFixed(0):0}%)</strong></div>`;
+}
+function dl(name,mime,text){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:mime})); a.download=name; a.click(); }
+document.getElementById('runGrid').addEventListener('click', runAudit);
+document.getElementById('wcagFilter').addEventListener('change', runAudit);
+document.getElementById('dlCsv').addEventListener('click', ()=>{
+  const csv = 'fg,bg,ratio,grade\n' + lastAuditRows.map(r=>`${r.fg},${r.bg},${r.ratio},${r.grade}`).join('\n');
+  dl('wcag-palette-audit.csv','text/csv',csv);
+});
+document.getElementById('dlJson').addEventListener('click', ()=>dl('wcag-palette-audit.json','application/json',JSON.stringify(lastAuditRows,null,2)));
+runAudit();
+</script>
+
+  <footer>
+    <p><strong>MicroTools Studio</strong> — Client-side browser utilities running locally with zero uploads or tracking cookies.</p>
+    <p>Studio Home: <a href="https://obsidiangrid-studio.pages.dev/" target="_blank" rel="noopener">https://obsidiangrid-studio.pages.dev/</a></p>
+  </footer>
+</div>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a01f6352901845c3976cc70fcfdac0d3"}'></script>
+</body>
+</html>

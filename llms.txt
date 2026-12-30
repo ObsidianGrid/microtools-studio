@@ -1,5 +1,5 @@
 # MicroTools Studio (ObsidianGrid)
-> 16 free, privacy-first client-side browser utilities for developers, video editors, audio creators, and 3D artists. Zero uploads, zero tracking.
+> 18 free, privacy-first client-side browser utilities for developers, video editors, audio creators, and 3D artists. Zero uploads, zero tracking.
 
 ## Live Browser Utilities
 - [Audio Peak, RMS & Waveform Analyzer](https://obsidiangrid.github.io/microtools-studio/tools/audio-analyzer.html): Inspect WAV/MP3 sample rate, channels, duration, peak dBFS, RMS loudness, and waveform locally in your browser.
@@ -18,3 +18,5 @@
 - [WCAG AA/AAA Color Contrast Checker](https://obsidiangrid.github.io/microtools-studio/tools/color-contrast-checker.html): Check foreground/background hex color contrast ratio against WCAG 2.1 AA and AAA standards for normal and large text.
 - [Offline JWT Header & Payload Inspector](https://obsidiangrid.github.io/microtools-studio/tools/jwt-payload-inspector.html): Decode JSON Web Token (JWT) headers, claims, and expiration timestamps locally in your browser without sending tokens anywhere.
 - [CSS px / rem / em & Fluid clamp() Calculator](https://obsidiangrid.github.io/microtools-studio/tools/px-rem-scale-calculator.html): Convert px to rem/em and generate responsive CSS clamp() typography scales with live preview and copy-ready rules.
+- [SVG Optimizer & Minifier](https://obsidiangrid.github.io/microtools-studio/tools/svg-optimizer.html): Minify SVGs offline: strip XML comments, editor metadata, empty groups, and round path decimals with live before/after preview.
+- [WCAG Palette Contrast Grid](https://obsidiangrid.github.io/microtools-studio/tools/wcag-palette-grid.html): Audit every foreground/background hex pair in your design palette for WCAG 2.1 AA/AAA contrast offline and export CSV or JSON.
